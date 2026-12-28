@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f5f1e8;
+  --color-surface: #fbf9f4;
+  --color-stone: #ece6d9;
+  --color-rule: #d8d0c0;
+  --color-ink: #11100e;
+  --color-muted: #585247;
+  --color-brass: #b5841f;
+  --color-brass-dark: #8e6614;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+}
+
+.paper-grain {
+  background-image: radial-gradient(rgba(17, 16, 14, 0.04) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.stage-perspective {
+  perspective: 1300px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.font-hero-serif {
+  font-family: "Playfair Display", Georgia, Cambria, serif;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 0.08em;
+  vertical-align: -0.06em;
+  background-color: #b5841f;
+  animation: cursor-blink 0.9s steps(1, end) infinite;
+}
+
+.typewriter-cursor-sm {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 0.08em;
+  vertical-align: -0.14em;
+  background-color: #b5841f;
+  animation: cursor-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes gallery-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gallery-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: gallery-marquee 42s linear infinite;
+}
+
+.gallery-marquee-viewport:hover .gallery-marquee-track,
+.gallery-marquee-viewport:focus-within .gallery-marquee-track,
+.gallery-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gallery-marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

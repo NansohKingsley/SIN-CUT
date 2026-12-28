@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "Slot": {
+      "title": "Slot",
+      "description": "Public, PII-free appointment slot lock used to prevent double-booking a specific date and time.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10,
+          "description": "Booking date in YYYY-MM-DD format."
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$",
+          "maxLength": 5,
+          "description": "Booking start time in 24-hour HH:MM format."
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Identifier of the reserved service."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["booked"],
+          "description": "Slot availability marker."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the slot was locked."
+        }
+      },
+      "required": ["date", "time", "serviceId", "status", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Home-service barber appointment record containing client contact PII. Readable and manageable only by the admin barber.",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "pattern": "^SC-[0-9]{4,6}$",
+          "maxLength": 12,
+          "description": "Human-readable booking confirmation reference."
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "zoneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "zoneName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "basePrice": {
+          "type": "integer",
+          "description": "Base service fee in NGN."
+        },
+        "travelFee": {
+          "type": "integer",
+          "description": "Location-based home service transport fee in NGN."
+        },
+        "totalPrice": {
+          "type": "integer",
+          "description": "Total price in NGN (must equal basePrice + travelFee)."
+        },
+        "durationMin": {
+          "type": "integer",
+          "description": "Estimated session duration in minutes."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$",
+          "maxLength": 5
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "addressDetails": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 220,
+          "description": "House, compound, or landmark inside Langtang North."
+        },
+        "styleNote": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reference",
+        "serviceId",
+        "serviceName",
+        "zoneId",
+        "zoneName",
+        "basePrice",
+        "travelFee",
+        "totalPrice",
+        "durationMin",
+        "date",
+        "time",
+        "customerName",
+        "customerPhone",
+        "addressDetails",
+        "styleNote",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role marker document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": ["uid"]
+    }
+  },
+  "firestore": {
+    "/slots/{slotId}": {
+      "schema": { "$ref": "#/entities/Slot" },
+      "description": "PII-free slot locks keyed by YYYY-MM-DD_HHMM to prevent double-booking."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private home-service appointments containing client PII. Keyed identically to slots/{slotId}."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator UIDs."
+    }
+  }
+}
